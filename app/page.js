@@ -40,7 +40,11 @@ export default async function Page() {
           </>
         )}
       </p>
-      <a href="https://www.tabnews.com.br" target="_blank" rel="noopener noreferrer">
+      <a
+        href="https://www.tabnews.com.br"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         Visite o TabNews oficial →
       </a>
     </main>
