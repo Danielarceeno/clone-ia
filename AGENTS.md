@@ -11,7 +11,7 @@
 - `npm run dev`: inicia o servidor de desenvolvimento
 - `npm run build`: gera o build de produção
 - `npm run start`: inicia o servidor de produção
-- `npm test`: faz o build, sobe o servidor em uma porta livre, roda os testes e desliga o servidor
+- `npm test`: liga o banco, faz o build, sobe o servidor em uma porta livre, roda os testes e desliga o servidor
 
 ## Banco de dados local
 
@@ -20,3 +20,8 @@ Para criar esse arquivo, copie o `.env.example`.
 
 - `docker compose up -d --wait`: liga o banco e espera ficar pronto
 - `docker compose down`: desliga o banco e mantém os dados
+
+## Testes
+
+- Toda rota precisa de um teste E2E, que acessa o servidor e o banco de verdade, sem mocks. Uma rota nova só está pronta quando o teste dela existe e passa no `npm test`.
+- O teste fica em `tests/`, no mesmo caminho da rota: `/api/v1/status` é testada em `tests/api/v1/status.test.js`.
