@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 
 const CONSULTA = `
   SELECT
-    '16.0' AS versao,
+    split_part(current_setting('server_version'), ' ', 1) AS versao,
     current_setting('max_connections')::int AS maximo_conexoes,
     (
       SELECT count(*)::int
