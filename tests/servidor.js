@@ -17,10 +17,16 @@ if (!existsSync(ARQUIVO_ENV)) {
 const variaveis = parseEnv(readFileSync(ARQUIVO_ENV, "utf8"));
 
 // O Vitest define NODE_ENV=test, mas o build e o servidor são de produção. As
-// variáveis do arquivo têm prioridade, para o teste só acessar o banco local.
+// variáveis do arquivo têm prioridade e a DATABASE_URL fica vazia, para o teste
+// só acessar o banco local, mesmo que exista uma URL no terminal ou no .env.
 const opcoes = {
   stdio: "inherit",
-  env: { ...process.env, ...variaveis, NODE_ENV: "production" },
+  env: {
+    ...process.env,
+    ...variaveis,
+    DATABASE_URL: "",
+    NODE_ENV: "production",
+  },
 };
 
 const TEMPO_LIMITE = 30_000;
@@ -88,6 +94,12 @@ export default async function setup(projeto) {
   }
 
   projeto.provide("url", url);
-  projeto.provide("urlDoBanco", variaveis.DATABASE_URL);
+  projeto.provide("banco", {
+    host: variaveis.POSTGRES_HOST,
+    port: Number(variaveis.POSTGRES_PORT),
+    user: variaveis.POSTGRES_USER,
+    password: variaveis.POSTGRES_PASSWORD,
+    database: variaveis.POSTGRES_DB,
+  });
   return () => desligar(servidor);
 }

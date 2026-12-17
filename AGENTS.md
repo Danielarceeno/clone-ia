@@ -18,6 +18,8 @@
 Postgres 19.0 no Docker, com as credenciais em `.env.development` (fora do Git).
 Para criar esse arquivo, copie o `.env.example`.
 
+Nos deploys, a `DATABASE_URL` tem prioridade sobre as credenciais separadas e usa SSL.
+
 - `docker compose up -d --wait`: liga o banco e espera ficar pronto
 - `docker compose down`: desliga o banco e mantém os dados
 

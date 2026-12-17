@@ -4,7 +4,7 @@ import { expect, inject, onTestFinished, test } from "vitest";
 const rota = `${inject("url")}/api/v1/status`;
 
 async function conectar() {
-  const cliente = new Client({ connectionString: inject("urlDoBanco") });
+  const cliente = new Client(inject("banco"));
   await cliente.connect();
   onTestFinished(() => cliente.end());
   return cliente;
