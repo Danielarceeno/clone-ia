@@ -24,7 +24,7 @@ export default async function Page() {
   return (
     <main>
       <Confete />
-      <p className="selo">🚧 Em construção 🚧</p>
+      <p className="selo">🚧 Fora do ar 🚧</p>
       <h1>
         Estamos neste exato momento reconstruindo o TabNews, um lugar na
         internet para quem trabalha com tecnologia e precisa consumir conteúdos
